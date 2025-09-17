@@ -1,0 +1,14 @@
+services:
+  sop_web_app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sop_web_app
+    environment:
+      - NODE_ENV=${NODE_ENV:-development} # 默认开发模式
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./app:/myapp  # 挂载代码目录
+    command: >
+      sh -c "if [ \"$NODE_ENV\" = 'development' ]; then npm run dev; else npm start; fi"
